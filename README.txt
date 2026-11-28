@@ -11,7 +11,7 @@
 * **Безопасность:** защита рабочего стола по PIN-коду и обфускация ресурсов APK.
 
 ## 📥 Скачать APK
-Перейдите в раздел **[Releases](https://github.com/levflagov-afk/MobileLauncher/releases/tag/v1.0)** справа и скачайте файл `MobileLauncher_v1.0.apk`.
+Перейдите в раздел **[Releases](...realeses)** справа и скачайте файл `MobileLauncher_v1.0.apk`.
 # 🎮 Документация по созданию игр для Mobile Launcher (движок Play)
 
 **Mobile Launcher** поддерживает запуск автономных HTML5 / JS / WebGL-игр из `.zip`-архивов без установки дополнительных APK и без подключения к интернету.
