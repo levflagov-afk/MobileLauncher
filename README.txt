@@ -12,3 +12,106 @@
 
 ## 📥 Скачать APK
 Перейдите в раздел **[Releases](../../releases)** справа и скачайте файл `MobileLauncher_v1.0.apk`.
+# 🎮 Документация по созданию игр для Mobile Launcher (движок Play)
+
+**Mobile Launcher** поддерживает запуск автономных HTML5 / JS / WebGL-игр из `.zip`-архивов без установки дополнительных APK и без подключения к интернету.
+
+---
+
+## 📦 1. Структура `.zip`-архива
+
+Чтобы игра корректно определилась и установилась на рабочий стол, в корне архива должны находиться минимум два файла:
+
+```text
+MyGame.zip
+├── play.txt       # Обязательный манифест игры
+├── index.html     # Главный запускаемый файл (или любое другое имя из play.txt)
+└── assets/        # (Опционально) скрипты, стили, звуки, картинки, .obj-модели
+```
+
+> ⚠️ **Важно:** Файл `play.txt` должен лежать **в корне** `.zip`-архива, а не внутри вложенной папки.
+
+---
+
+## 📝 2. Формат файла `play.txt`
+
+Файл `play.txt` представляет собой обычный текстовый файл в кодировке **UTF-8**, состоящий из двух строк:
+
+```text
+Название вашей игры
+index.html
+```
+
+* **1-я строка:** название игры, которое отобразится под иконкой на рабочем столе (по первой букве автоматически генерируется цветной бейдж).
+* **2-я строка:** имя стартового HTML-файла внутри архива (обычно `index.html`).
+
+---
+
+## 📲 3. Установка и удаление игры в лаунчере
+
+### Установка:
+1. Скопируйте готовый `.zip`-архив в память устройства (например, в папку `Download`).
+2. Откройте встроенный раздел **«Мои файлы»** на рабочем столе лаунчера.
+3. Нажмите на файл `.zip` -> выберите **«Установить»**.
+4. Ярлык игры автоматически появится в начале сетки рабочего стола.
+
+### Удаление:
+* Зажмите иконку установленной `.zip`-игры на рабочем столе на 1 секунду и подтвердите удаление — лаунчер сотрёт файлы игры из памяти и уберёт ярлык.
+
+---
+
+## 🛠 4. Технические возможности движка Play
+
+* **Графика:** полный аппаратный рендеринг HTML5 Canvas 2D и WebGL / 3D.
+* **Локальные ресурсы:** разрешена загрузка локальных скриптов, стилей и медиафайлов по относительным путям (`./script.js`, `./sound.mp3`).
+* **Сохранение прогресса:** поддерживается `localStorage` и `IndexedDB` для хранения рекордов, уровней и настроек игрока.
+* **Импорт пользовательских файлов:** поддерживается тег `<input type="file">` (например, для загрузки `.obj`-моделей или текстур из памяти телефона/планшета).
+* **Адаптивность:** рекомендуется добавлять в `<head>` мета-тег для корректного отображения на телефонах и планшетах:
+  ```html
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  ```
+
+---
+
+## 🚀 5. Минимальный шаблон игры (Hello World)
+
+**`play.txt`**
+```text
+Кликер Звёзд
+index.html
+```
+
+**`index.html`**
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<style>
+  body {
+    margin: 0; height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    background: #10141f; color: #fff; font-family: sans-serif; user-select: none;
+  }
+  button {
+    font-size: 24px; padding: 16px 32px; border-radius: 16px;
+    border: none; background: #00e5ff; color: #000; font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1 id="cnt">⭐ 0</h1>
+  <button onclick="add()">Нажми!</button>
+  <script>
+    let score = Number(localStorage.getItem('star_score') || 0);
+    document.getElementById('cnt').innerText = '⭐ ' + score;
+    function add() {
+      score++;
+      localStorage.setItem('star_score', score);
+      document.getElementById('cnt').innerText = '⭐ ' + score;
+    }
+  </script>
+</body>
+</html>
+```
